@@ -1,0 +1,31 @@
+<!doctype html>
+<html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width">
+<title>Personal Weather — route forecast</title>
+<style>
+:root{color-scheme:dark}*{box-sizing:border-box}
+body{font-family:ui-monospace,SFMono-Regular,Menlo,monospace;margin:0 auto;padding:28px;max-width:1100px;background:#0d1210;color:#e7efe9}
+h1{margin:0 0 4px;font-size:22px}h2{margin:0 0 10px;font-size:14px;color:#9fb2a5}
+.sub{color:#9fb2a5;margin:0 0 20px;font-size:13px;line-height:1.6;max-width:780px}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(460px,1fr));gap:14px}
+.card{background:#151c18;padding:16px;border:1px solid #2b3930;border-radius:14px}
+.range{color:#6f8477;font-size:11px;margin-top:4px}
+.legend{display:flex;gap:16px;flex-wrap:wrap;font-size:11px;color:#9fb2a5;margin-top:6px}
+.swatch{display:inline-block;width:12px;height:3px;margin-right:5px;vertical-align:middle}
+table{width:100%;border-collapse:collapse;font-size:12.5px}
+th,td{text-align:right;padding:6px 8px;border-bottom:1px solid #202923}
+th:first-child,td:first-child{text-align:left}
+th{color:#9fb2a5;font-weight:400}
+.good{color:#74d89b}.flat{color:#9fb2a5}
+</style>
+<h1>Personal Weather <small>route forecast</small></h1>
+<p class="sub">12 route points, 5-minute spacing, one held-out route. Sparse pressure observations
+every 3 points (4 of 12) are fused with the coarse
+forecast. Both variants are the same trained model; only the observation tokens differ.</p>
+<div class="grid"><section class="card"><h2>Temperature along the route</h2><svg viewBox="0 0 520 120" width="100%" height="120"><polyline points="0.0,98.8 47.3,99.2 94.5,97.4 141.8,98.6 189.1,95.5 236.4,88.3 283.6,88.8 330.9,83.6 378.2,84.3 425.5,82.7 472.7,86.8 520.0,90.0" fill="none" stroke="#9fb2a5" stroke-width="2"/><polyline points="0.0,87.0 47.3,2.8 94.5,0.0 141.8,0.6 189.1,1.7 236.4,2.6 283.6,3.8 330.9,32.3 378.2,59.8 425.5,56.1 472.7,96.0 520.0,102.6" fill="none" stroke="#58c4dd" stroke-width="2"/><polyline points="0.0,120.0 47.3,93.5 94.5,84.4 141.8,95.9 189.1,91.2 236.4,81.3 283.6,101.2 330.9,101.0 378.2,102.5 425.5,100.7 472.7,102.8 520.0,101.3" fill="none" stroke="#74d89b" stroke-width="2"/></svg><div class="legend"><span><i class="swatch" style="background:#9fb2a5"></i>target</span><span><i class="swatch" style="background:#58c4dd"></i>without observations</span><span><i class="swatch" style="background:#74d89b"></i>with observations</span></div><div class="range">19.92 … 21.93</div></section><section class="card"><h2>Rain probability along the route</h2><svg viewBox="0 0 520 120" width="100%" height="120"><polyline points="0.0,119.0 47.3,0.3 94.5,0.0 141.8,4.3 189.1,3.0 236.4,0.8 283.6,115.7 330.9,118.0 378.2,118.9 425.5,118.9 472.7,119.6 520.0,119.8" fill="none" stroke="#58c4dd" stroke-width="2"/><polyline points="0.0,119.8 47.3,118.9 94.5,118.2 141.8,119.4 189.1,119.4 236.4,119.1 283.6,119.7 330.9,119.8 378.2,119.8 425.5,119.8 472.7,119.9 520.0,120.0" fill="none" stroke="#74d89b" stroke-width="2"/></svg><div class="legend"><span><i class="swatch" style="background:#58c4dd"></i>without observations</span><span><i class="swatch" style="background:#74d89b"></i>with observations</span></div><div class="range">0.00 … 0.98</div></section></div>
+<section class="card" style="margin-top:14px"><h2>Paired metrics on the held-out route</h2>
+<table><thead><tr><th>metric</th><th>without</th><th>with</th><th>gain</th></tr></thead>
+<tbody><tr><td>rain_accuracy</td><td>0.5833</td><td>1.0000</td><td class="flat">—</td></tr><tr><td>rain_brier</td><td>0.3925</td><td>0.0001</td><td class="good">+0.3924</td></tr><tr><td>rain_bce</td><td>1.5152</td><td>0.0061</td><td class="good">+1.5091</td></tr><tr><td>precipitation_mae</td><td>0.1088</td><td>0.0289</td><td class="good">+0.0799</td></tr><tr><td>temperature_mae</td><td>0.9703</td><td>0.2061</td><td class="good">+0.7642</td></tr><tr><td>wind_mae</td><td>2.2614</td><td>2.0429</td><td class="good">+0.2185</td></tr></tbody></table>
+<p class="sub" style="margin:12px 0 0">Gain is <code>without − with</code> for losses, so positive is better.
+The weather grid here is synthetic, so these numbers show the pipeline runs end to end, not forecast skill.</p>
+</section>
+</html>
